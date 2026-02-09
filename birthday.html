@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Quiz Surprise 💜</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        border-radius: 22px;
+        width: 360px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .question {
+        font-size: 16px;
+        margin: 20px 0 10px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 10px;
+        padding: 12px;
+        border: none;
+        border-radius: 18px;
+        background: #ffd6ff;
+        color: #4a148c;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: #ffe6ff;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+.feedback {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #fff;
+    min-height: 20px;
+    animation: fadeIn 0.4s ease;
+}
+
+    .reveal {
+        animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.85); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .heart {
+        font-size: 42px;
+        animation: pulse 1s infinite;
+        margin: 10px 0;
+    }
+
+    @keyframes pulse {
+        0%,100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- QUIZ -->
+    <div id="quiz">
+        <h1>💜 Love Quiz 💙</h1>
+
+       <div id="q1">
+    <div class="question">1️⃣ How much do you love Abi?</div>
+
+    <!-- WRONG -->
+    <button onclick="checkAnswer(false,1,2,'Hmm… think deeper 😌')">
+        More than words ❤️
+    </button>
+
+    <!-- CORRECT -->
+    <button onclick="checkAnswer(true,1,2,'Infinity suits our love ♾️💜')">
+        Infinity ♾️
+    </button>
+
+    <div class="feedback" id="f1"></div>
+</div>
+
+        <div id="q2" class="hidden">
+    <div class="question">2️⃣ Who comes first in your life?</div>
+
+    <!-- CORRECT -->
+    <button onclick="checkAnswer(true,2,3,'As it should be 💕')">
+        Abi always 💕
+    </button>
+
+    <!-- WRONG -->
+    <button onclick="checkAnswer(false,2,3,'Careful 😌 try again')">
+        Only Abi 😌
+    </button>
+
+    <div class="feedback" id="f2"></div>
+</div>
+
+        <div id="q3" class="hidden">
+    <div class="question">3️⃣ What is Abi to you?</div>
+
+    <!-- WRONG -->
+    <button onclick="checkAnswer(false,3,4,'She is more than peace 😌')">
+        My peace 🤍
+    </button>
+
+    <!-- CORRECT -->
+    <button onclick="checkAnswer(true,3,4,'Yes! Your whole world 🌍💜')">
+        My whole world 🌍
+    </button>
+
+    <div class="feedback" id="f3"></div>
+</div>
+
+        <div id="q4" class="hidden">
+    <div class="question">4️⃣ Will you hold Abi forever?</div>
+
+    <!-- WRONG -->
+    <button onclick="checkAnswer(false,4,5,'Forever is the right word 😌')">
+        Yes, always 💍
+    </button>
+
+    <!-- CORRECT -->
+    <button onclick="checkAnswer(true,4,5,'That’s real love 💞')">
+        Till my last breath 💞
+    </button>
+
+    <div class="feedback" id="f4"></div>
+</div>
+
+        <div id="q5" class="hidden">
+    <div class="question">5️⃣ One word for your love?</div>
+
+    <!-- WRONG -->
+    <button onclick="finalAnswer(false,'Not enough 😌')">
+        Forever 💖
+    </button>
+
+    <!-- CORRECT -->
+    <button onclick="finalAnswer(true,'Perfect 💜 Arul & Abi forever')">
+        Arul ❤️ Abi
+    </button>
+
+    <div class="feedback" id="f5"></div>
+</div>
+
+</div>
+
+    <!-- REVEAL -->
+    <div id="surprise" class="hidden reveal">
+        <div class="heart">💖</div>
+
+        <h1>🎉 Happy Birthday Thiru...🎂</h1>
+        <p>
+            You are not just my love, you are my safe place and my happiness.
+            May this year give you everything your heart dreams of ✨
+            Love you Purush...(kiss&hugs....) 
+        </p>
+
+        <br>
+
+        <h1>💑 Happy 10th Love Anniversary 💑</h1>
+        <p>
+            <b>Arul ❤️ Abi</b><br>
+            9 beautiful years of love, trust, and memories.
+            Thank you for choosing me every single day 💞
+            More to go...
+
+            This hard phase shall pass, we hold our hands happily through 
+            Our entire life...(kiss&hugs....)
+        </p>
+
+        <p><b>— Forever yours, Abi 💕</b></p>
+    </div>
+
+</div>
+
+<script>
+function checkAnswer(isCorrect, current, nextQ, quote) {
+    const feedback = document.getElementById("f" + current);
+    feedback.innerText = quote;
+
+    if (isCorrect) {
+        setTimeout(() => {
+            document.getElementById("q" + current).classList.add("hidden");
+            document.getElementById("q" + nextQ).classList.remove("hidden");
+        }, 1000);
+    }
+}
+
+function finalAnswer(isCorrect, quote) {
+    const feedback = document.getElementById("f5");
+    feedback.innerText = quote;
+
+    if (isCorrect) {
+        setTimeout(() => {
+            document.getElementById("quiz").classList.add("hidden");
+            document.getElementById("surprise").classList.remove("hidden");
+        }, 1200);
+    }
+}
+</script>
+
+</body>
+</html>
